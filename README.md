@@ -131,5 +131,3 @@ This deploys a TeX Live compiler container that compiles your resumes into PDFs 
 
 ---
 
-## 📝 License
-Designed and maintained by Antigravity as a private, high-fidelity developer productivity workspace.
