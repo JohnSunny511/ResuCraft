@@ -1,0 +1,31 @@
+# =========================================================================
+# Dockerized LaTeX Compilation Microservice Configuration
+# =========================================================================
+# This service runs outside Vercel/serverless environments, providing a 
+# high-performance, containerized TeX Live compiler endpoint.
+# 
+# To launch the compiler service:
+#   docker-compose -f docker-compose.latex.yml up -d
+#
+# Once running, configure the following environment variable in your .env:
+#   LATEX_COMPILE_URL=http://localhost:8080/compile
+# =========================================================================
+
+version: '3.8'
+
+services:
+  latex-compiler:
+    image: dx37/latex-online:latest
+    container_name: resucraft-latex-online
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - MAX_COUNT=10              # Max compilations in queue
+      - TIMEOUT=30                # Compile timeout in seconds
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
